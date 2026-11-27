@@ -273,38 +273,6 @@
       opacity: 1;
     }
 
-    /* ---------- MUSIC TOGGLE ---------- */
-    .music-toggle {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 2px solid var(--dusty-rose);
-      color: var(--deep-burgundy);
-      font-size: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 9999;
-      box-shadow: 0 6px 18px rgba(113, 61, 80, 0.25);
-      transition: all 0.3s;
-    }
-
-    .music-toggle:hover {
-      background: var(--soft-blush);
-      transform: scale(1.08);
-    }
-
-    .music-toggle.playing {
-      background: var(--deep-burgundy);
-      color: var(--white);
-      border-color: var(--deep-burgundy);
-    }
-
     /* ---------- HERO ---------- */
     .hero {
       padding-top: 40px;
@@ -969,14 +937,6 @@
       .letter-signature {
         font-size: 1.5rem;
       }
-
-      .music-toggle {
-        bottom: 18px;
-        right: 18px;
-        width: 48px;
-        height: 48px;
-        font-size: 1.2rem;
-      }
     }
 
     /* reduced motion */
@@ -1016,7 +976,7 @@
         <div class="wax-seal"><i class="fas fa-heart"></i></div>
         <div class="letter-preview">
           <i class="fas fa-quote-left" style="color: var(--dusty-rose); margin-bottom: 8px; display: block;"></i>
-          <span style="font-family: var(--font-handwritten); font-size: 1.1rem; color: var(--deep-burgundy);">Hello, is this you Roxanne? ...</span>
+          <span style="font-family: var(--font-handwritten); font-size: 1.1rem; color: var(--deep-burgundy);">Hello? Is this you Roxanne? ...</span>
         </div>
       </div>
     </div>
@@ -1027,12 +987,8 @@
   <!-- ========== MAIN CONTENT ========== -->
   <div class="main-content" id="mainContent">
 
-    <!-- Music toggle -->
-    <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Music">
-      <i class="fas fa-music"></i>
-    </button>
-    <!-- Optional audio source: replace src with your own audio file URL if desired -->
-    <audio id="bgMusic" loop preload="none">
+    <!-- Autoplay looping background music (plays when letter opens) -->
+    <audio id="bgMusic" loop preload="auto">
       <source src="darating.mp3" type="audio/mpeg">
     </audio>
 
@@ -1081,8 +1037,8 @@
         <p class="section-sub reveal-up">Words I wish I could tell you while looking into your eyes.</p>
 
         <div class="letter-paper" id="loveLetter">
-          <div class="letter-heading"><i class="fas fa-feather" style="margin-right: 10px;"></i>My Love,</div>
-          <div class="letter-body">Hi Love, Mahal, Mameh HAHAHA Gusto ko la ikaw ig greet yana bisan simple la hehe
+          <div class="letter-heading"><i class="fas fa-feather" style="margin-right: 10px;"></i>11-28-2028</div>
+          <div class="letter-body">Hi Love, Mahal, Mameh, Ka-LiveIn HAHAHA Gusto ko la ikaw ig greet yana bisan simple la hehe
 
 Happy 2nd Motmot, love! Gusto ko la mahibaruan mo nga akon kana ngan imo na ako. Thank you han always pag care ha akon, an pag paura ha akon. Thankyousomuch kay gin pili mo ako bisan during han waray ako. Thankyou kay gin pili mo mag bag o para ha akon ngan sana dire mo na adto utruhon. Ha tanan tanan nga akon kaupod kasabay pagkaon, he ikaw nak pinaka favorite bisan dire kita nag iisturya pag nakaon magkaatubang bisan ha gawas kita nakaon HAHAHAHAHA pero baliwat seryuso, Kun gano ka kahadlok mawara ako haimo, sugad gihapon ako. hadlok halokan ako mawara ka ha akon, sering ko pa ngani diba nga grabe an imo epekto ha akon, dire pa kita mag uyab grabe na nak nafefeel haimo sana sugad gihap an epekto nga naihatag ko haimo love.
 
@@ -1090,23 +1046,8 @@ Above everything, Always kita pag thankyou kan Lord kay kun dire tungod han iya 
           <div class="letter-signature">
             Forever grateful that it's you.
             <small>With all my love,</small>
-            Steven.
+            John Steven.
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== THINGS I LOVE ABOUT US ========== -->
-    <section>
-      <div class="container">
-        <h2 class="section-title reveal-up">Things I Love About Us</h2>
-        <div class="cards-grid">
-          <div class="love-card"><i class="fas fa-utensils"></i><p>My favorite person to eat with, even when we barely talk.</p></div>
-          <div class="love-card"><i class="fas fa-shield-heart"></i><p>The comfort of knowing I have you.</p></div>
-          <div class="love-card"><i class="fas fa-sun"></i><p>The happiness in the simplest moments.</p></div>
-          <div class="love-card"><i class="fas fa-star"></i><p>The way you make ordinary days special.</p></div>
-          <div class="love-card"><i class="fas fa-hand-holding-heart"></i><p>The feeling of being chosen and choosing you.</p></div>
-          <div class="love-card"><i class="fas fa-puzzle-piece"></i><p>The little things that make our relationship ours.</p></div>
         </div>
       </div>
     </section>
@@ -1134,7 +1075,7 @@ Above everything, Always kita pag thankyou kan Lord kay kun dire tungod han iya 
           <div class="mini-envelope-icon"><i class="fas fa-envelope-open-text"></i></div>
           <p class="surprise-instruction">There's one more thing I want you to know...</p>
           <button class="surprise-btn" id="surpriseBtn"><i class="fas fa-heart" style="margin-right: 8px;"></i>Read My Little Surprise</button>
-          <div class="surprise-message">Out of all the people I could have met, I'm thankful that our paths crossed. I don't know everything that the future holds, but I know that I want to keep experiencing it with you. More dates, more laughter, more random conversations, more meals together, more memories, and more monthsaries.
+          <div class="surprise-message">Out of all the people I could have met, I'm thankful that our paths crossed. I don't know everything that the future holds, but I know that I want to keep experiencing it with you. More dates, more laughter, more random conversations, more meals together, more memories, and more monthsaries and even more years.
 
 Ikaw la gihapon, love.</div>
         </div>
@@ -1146,11 +1087,11 @@ Ikaw la gihapon, love.</div>
       <div class="final-bg"></div>
       <div class="container final-content">
         <h2 class="final-title">Happy 2nd Monthsary, Roxanne.</h2>
-        <p class="final-text">Thank you for being my favorite hello, my favorite person, and one of the best things that has ever happened to me.</p>
-        <p class="final-text">Here's to more months, more memories, more laughter, and more reasons to love each other.</p>
+        <p class="final-text">Thank you for being my favorite Uyab, my favorite bff, and one of the best things that has ever happened to me.</p>
+        <p class="final-text">Here's to more months and years, more memories, more laughter, and more reasons to love each other.</p>
         <div class="heart-outline"><i class="far fa-heart"></i></div>
-        <div class="final-love">I LOVE YOU. ALWAYS.</div>
-        <button class="read-again-btn" id="readAgainBtn"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Read Our Letter Again</button>
+        <div class="final-love">MAHAL NA MAHAL NA MAHAL!</div>
+        <button class="read-again-btn" id="readAgainBtn"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Read My Letter Again</button>
         <div class="footer-note">Made with love, especially for you.</div>
       </div>
     </section>
@@ -1177,7 +1118,6 @@ Ikaw la gihapon, love.</div>
       const envelope = document.getElementById('envelope');
       const openLetterBtn = document.getElementById('openLetterBtn');
       const mainContent = document.getElementById('mainContent');
-      const musicToggle = document.getElementById('musicToggle');
       const bgMusic = document.getElementById('bgMusic');
 
       // Lightbox
@@ -1191,15 +1131,12 @@ Ikaw la gihapon, love.</div>
       const surpriseBox = document.getElementById('surpriseBox');
       const surpriseBtn = document.getElementById('surpriseBtn');
 
-      // Letter
-      const loveLetter = document.getElementById('loveLetter');
-
       // Gallery items
       const galleryItems = document.querySelectorAll('.gallery-item');
       const totalImages = 6;
       let currentImageIndex = 0;
 
-      // ---------- ENVELOPE OPENING ----------
+      // ---------- ENVELOPE OPENING + MUSIC AUTOPLAY ----------
       let envelopeOpened = false;
 
       function openEnvelope() {
@@ -1208,6 +1145,11 @@ Ikaw la gihapon, love.</div>
 
         // Animate envelope
         envelope.classList.add('opened');
+
+        // Attempt to play background music immediately after user gesture
+        bgMusic.play().catch(function() {
+          // Autoplay may be blocked by browser policy — silently ignore
+        });
 
         // After animation, show main content
         setTimeout(() => {
@@ -1228,35 +1170,6 @@ Ikaw la gihapon, love.</div>
 
       // Also open if envelope itself clicked
       envelopeWrapper.addEventListener('click', openEnvelope);
-
-      // ---------- MUSIC TOGGLE ----------
-      let isPlaying = false;
-
-      musicToggle.addEventListener('click', function() {
-        // If no audio source configured, toggle visual state only
-        if (bgMusic.src === '' || bgMusic.src === window.location.href) {
-          // No audio source - just visual feedback
-          isPlaying = !isPlaying;
-          musicToggle.classList.toggle('playing', isPlaying);
-          if (isPlaying) {
-            musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
-          } else {
-            musicToggle.innerHTML = '<i class="fas fa-music"></i>';
-          }
-          return;
-        }
-
-        if (isPlaying) {
-          bgMusic.pause();
-          musicToggle.classList.remove('playing');
-          musicToggle.innerHTML = '<i class="fas fa-music"></i>';
-        } else {
-          bgMusic.play().catch(e => { /* autoplay may be blocked, ignore */ });
-          musicToggle.classList.add('playing');
-          musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
-        }
-        isPlaying = !isPlaying;
-      });
 
       // ---------- LIGHTBOX ----------
       const imageUrls = [
@@ -1287,7 +1200,6 @@ Ikaw la gihapon, love.</div>
 
       galleryItems.forEach((item, idx) => {
         item.addEventListener('click', () => {
-          // Use data-index if available, otherwise fallback
           const index = item.dataset.index !== undefined ? parseInt(item.dataset.index) : idx;
           openLightbox(index);
         });
@@ -1335,7 +1247,6 @@ Ikaw la gihapon, love.</div>
         });
       }
 
-      // Initial check after content visible
       window.addEventListener('scroll', revealOnScroll);
       window.addEventListener('resize', revealOnScroll);
 
@@ -1348,24 +1259,11 @@ Ikaw la gihapon, love.</div>
       });
       observer.observe(mainContent, { attributes: true, attributeFilter: ['class'] });
 
-      // Also trigger on any scroll after content visible
       setTimeout(revealOnScroll, 1500);
 
-      // ---------- SCROLL REVEAL FOR PROMISES (with stagger) ----------
-      // handled by generic revealOnScroll
-
       // ---------- STARTUP ----------
-      // Ensure main content is hidden by default
       mainContent.classList.remove('visible');
-
-      // Force a scroll check in case content already visible
       setTimeout(revealOnScroll, 2000);
-
-      // ---------- PREFERS-REDUCED-MOTION ----------
-      // handled by CSS media query
-
-      // ---------- FLOATING HEARTS (add a few more dynamically) ----------
-      // already in HTML
 
     })();
   </script>
