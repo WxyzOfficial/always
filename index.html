@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>For Roxanne · 2nd Monthsary</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --warm-cream: #FFF8F0;
+      --soft-blush: #F8DDE3;
+      --dusty-rose: #D99AA8;
+      --deep-burgundy: #713D50;
+      --white: #FFFFFF;
+      --muted-gold: #C6A46C;
+      --shadow-soft: 0 12px 30px -8px rgba(113, 61, 80, 0.15);
+      --shadow-photo: 0 18px 35px -12px rgba(113, 61, 80, 0.25);
+      --font-handwritten: 'Dancing Script', cursive;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-heading: 'Playfair Display', serif;
+      --font-sans: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--warm-cream);
+      color: var(--deep-burgundy);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* subtle paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0 0.90 0 0 0 0.06 0"/></filter><rect width="200" height="200" filter="url(%23noise)" opacity="0.4"/></svg>');
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* utility */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 70px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- FLOATING HEARTS (background) ---------- */
+    .floating-hearts {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-hearts i {
+      position: absolute;
+      color: var(--dusty-rose);
+      opacity: 0.15;
+      font-size: 1.8rem;
+      animation: floatUp 18s infinite linear;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0.1; }
+      20% { opacity: 0.2; }
+      80% { opacity: 0.2; }
+      100% { transform: translateY(-20vh) rotate(25deg); opacity: 0; }
+    }
+
+    /* ---------- ENVELOPE OVERLAY (opening) ---------- */
+    .envelope-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--warm-cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.9s ease, visibility 0.9s;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-intro-text {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--muted-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .envelope-heading {
+      font-family: var(--font-handwritten);
+      font-size: clamp(3.2rem, 12vw, 5rem);
+      color: var(--deep-burgundy);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .envelope-sub {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--dusty-rose);
+      margin-bottom: 30px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(320px, 80vw);
+      height: 220px;
+      margin: 30px auto 40px;
+      perspective: 800px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #f5e6da;
+      border-radius: 8px;
+      box-shadow: 0 15px 30px -10px rgba(113, 61, 80, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #e8d5c4;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.8s ease;
+      border-radius: 8px 8px 0 0;
+      z-index: 3;
+    }
+
+    .envelope.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 55px;
+      height: 55px;
+      background: var(--deep-burgundy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--soft-blush);
+      font-size: 1.6rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 5;
+      transition: opacity 0.5s, transform 0.5s;
+      border: 2px solid var(--muted-gold);
+    }
+
+    .envelope.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .letter-preview {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: 85%;
+      height: 70%;
+      background: var(--white);
+      border-radius: 4px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.8s ease 0.2s, opacity 0.4s;
+      opacity: 0;
+      z-index: 1;
+      padding: 20px;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: var(--deep-burgundy);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .envelope.opened .letter-preview {
+      transform: translateX(-50%) translateY(-60px);
+      opacity: 1;
+    }
+
+    .open-btn {
+      background: var(--deep-burgundy);
+      color: var(--white);
+      border: none;
+      padding: 16px 42px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(113, 61, 80, 0.4);
+      transition: all 0.3s;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+
+    .open-btn:hover {
+      background: var(--dusty-rose);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -8px rgba(113, 61, 80, 0.6);
+    }
+
+    .open-btn i {
+      margin-right: 10px;
+    }
+
+    /* ---------- MAIN CONTENT (hidden initially) ---------- */
+    .main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .main-content.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ---------- MUSIC TOGGLE ---------- */
+    .music-toggle {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--dusty-rose);
+      color: var(--deep-burgundy);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 6px 18px rgba(113, 61, 80, 0.25);
+      transition: all 0.3s;
+    }
+
+    .music-toggle:hover {
+      background: var(--soft-blush);
+      transform: scale(1.08);
+    }
+
+    .music-toggle.playing {
+      background: var(--deep-burgundy);
+      color: var(--white);
+      border-color: var(--deep-burgundy);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding-top: 40px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3.2rem, 10vw, 5.5rem);
+      font-weight: 600;
+      color: var(--deep-burgundy);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--dusty-rose);
+      max-width: 600px;
+      margin: 0 auto 10px;
+      font-style: italic;
+    }
+
+    .hero-big {
+      font-family: var(--font-handwritten);
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--deep-burgundy);
+      margin: 20px 0 30px;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin: 40px 0 20px;
+      align-items: center;
+    }
+
+    .collage-item {
+      background: var(--white);
+      padding: 10px 10px 18px;
+      box-shadow: var(--shadow-photo);
+      border-radius: 4px;
+      transition: transform 0.4s ease, box-shadow 0.4s;
+      transform: rotate(var(--rot, 0deg));
+      position: relative;
+    }
+
+    .collage-item:hover {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 28px 45px -16px rgba(113, 61, 80, 0.35);
+      z-index: 3;
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+      object-fit: cover;
+      aspect-ratio: auto;
+      transition: transform 0.5s;
+      filter: brightness(1.02) saturate(0.9);
+    }
+
+    .collage-item:hover img {
+      transform: scale(1.02);
+    }
+
+    /* specific collage grid placements */
+    .c1 { grid-column: 1 / 5; --rot: -2.5deg; }
+    .c2 { grid-column: 5 / 9; --rot: 1.8deg; margin-top: 30px; }
+    .c3 { grid-column: 9 / 13; --rot: -1.2deg; margin-top: 10px; }
+    .c4 { grid-column: 2 / 6; --rot: 2.1deg; margin-top: -10px; }
+    .c5 { grid-column: 6 / 10; --rot: -1.8deg; margin-top: 40px; }
+    .c6 { grid-column: 10 / 13; --rot: 1.2deg; margin-top: -20px; }
+
+    .hero-caption {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--muted-gold);
+      letter-spacing: 0.04em;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .scroll-indicator {
+      margin: 30px 0 10px;
+      font-size: 1.4rem;
+      color: var(--dusty-rose);
+      animation: bounceDown 1.8s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* ---------- SECTION HEADINGS ---------- */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      color: var(--deep-burgundy);
+      text-align: center;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .section-sub {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--dusty-rose);
+      text-align: center;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    /* ---------- GALLERY (Little Pieces of Us) ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      background: var(--white);
+      padding: 12px 12px 22px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-photo);
+      transform: rotate(var(--grot, 0deg));
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: 0 30px 48px -18px rgba(113, 61, 80, 0.35);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+      aspect-ratio: auto;
+    }
+
+    .gallery-caption {
+      font-family: var(--font-handwritten);
+      font-size: 1.2rem;
+      text-align: center;
+      color: var(--deep-burgundy);
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .g1 { --grot: -1.5deg; }
+    .g2 { --grot: 1.2deg; }
+    .g3 { --grot: -0.8deg; }
+    .g4 { --grot: 2.0deg; }
+    .g5 { --grot: -1.8deg; }
+    .g6 { --grot: 1.5deg; }
+
+    /* ---------- LIGHTBOX ---------- */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(30, 15, 20, 0.92);
+      z-index: 20000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 6px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .lightbox-close:hover {
+      color: var(--dusty-rose);
+    }
+
+    .lightbox-prev, .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.2s;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-prev { left: -70px; }
+    .lightbox-next { right: -70px; }
+
+    .lightbox-prev:hover, .lightbox-next:hover {
+      background: var(--dusty-rose);
+    }
+
+    /* ---------- LETTER ---------- */
+    .letter-paper {
+      background: #fffcf7;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(30px, 6vw, 60px) clamp(24px, 5vw, 50px);
+      border-radius: 4px;
+      box-shadow: 0 15px 40px -12px rgba(113, 61, 80, 0.25), 0 0 0 1px rgba(198, 164, 108, 0.15);
+      position: relative;
+      border: 1px solid #f0e6db;
+      background-image: linear-gradient(to bottom, #fffcf7 0%, #fffaf2 100%);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: #3e2b32;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .letter-paper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      top: 10px; left: 10px;
+      right: 10px; bottom: 10px;
+      border: 1px solid rgba(198, 164, 108, 0.25);
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    .letter-heading {
+      font-family: var(--font-handwritten);
+      font-size: 2.2rem;
+      color: var(--deep-burgundy);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .letter-body {
+      white-space: pre-line;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: #3e2b32;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-signature {
+      margin-top: 30px;
+      text-align: right;
+      font-family: var(--font-handwritten);
+      font-size: 1.9rem;
+      color: var(--deep-burgundy);
+      line-height: 1.4;
+    }
+
+    .letter-signature small {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--muted-gold);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ---------- LOVE CARDS ---------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .love-card {
+      background: var(--white);
+      padding: 32px 24px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-soft);
+      border-left: 4px solid var(--dusty-rose);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .love-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .love-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 40px -14px rgba(113, 61, 80, 0.3);
+    }
+
+    .love-card i {
+      font-size: 2rem;
+      color: var(--muted-gold);
+      margin-bottom: 16px;
+    }
+
+    .love-card p {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--deep-burgundy);
+      line-height: 1.7;
+    }
+
+    /* ---------- PROMISES ---------- */
+    .promises-list {
+      max-width: 700px;
+      margin: 30px auto;
+      list-style: none;
+      counter-reset: promise-counter;
+    }
+
+    .promises-list li {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      padding: 16px 0 16px 55px;
+      border-bottom: 1px dashed rgba(217, 154, 168, 0.3);
+      position: relative;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      counter-increment: promise-counter;
+    }
+
+    .promises-list li.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .promises-list li::before {
+      content: counter(promise-counter);
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      background: var(--soft-blush);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--deep-burgundy);
+      font-weight: 600;
+    }
+
+    .promises-end {
+      text-align: center;
+      font-family: var(--font-handwritten);
+      font-size: 1.8rem;
+      color: var(--deep-burgundy);
+      margin-top: 40px;
+      opacity: 0;
+      transition: opacity 0.8s ease 0.3s;
+    }
+
+    .promises-end.visible {
+      opacity: 1;
+    }
+
+    /* ---------- SURPRISE ---------- */
+    .surprise-box {
+      background: var(--white);
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      border: 1px solid rgba(198, 164, 108, 0.2);
+    }
+
+    .mini-envelope-icon {
+      font-size: 3.2rem;
+      color: var(--dusty-rose);
+      margin-bottom: 20px;
+      transition: transform 0.4s;
+    }
+
+    .surprise-box.opened .mini-envelope-icon {
+      transform: rotate(5deg) scale(1.1);
+      color: var(--muted-gold);
+    }
+
+    .surprise-instruction {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--deep-burgundy);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .surprise-message {
+      display: none;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #3e2b32;
+      text-align: left;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--soft-blush);
+      white-space: pre-line;
+      animation: fadeSlide 0.9s ease;
+    }
+
+    .surprise-box.opened .surprise-message {
+      display: block;
+    }
+
+    .surprise-box.opened .surprise-btn {
+      display: none;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .surprise-btn {
+      background: var(--dusty-rose);
+      color: var(--white);
+      border: none;
+      padding: 14px 36px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .surprise-btn:hover {
+      background: var(--deep-burgundy);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- FINAL SECTION ---------- */
+    .final-section {
+      text-align: center;
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: url('https://wxyzofficial.sirv.com/US/3.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      filter: blur(2px);
+      z-index: 0;
+    }
+
+    .final-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .final-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      color: var(--deep-burgundy);
+      margin-bottom: 20px;
+    }
+
+    .final-text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin: 0 auto 16px;
+      color: #4a313b;
+      line-height: 1.8;
+    }
+
+    .final-love {
+      font-family: var(--font-handwritten);
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      color: var(--deep-burgundy);
+      margin: 30px 0;
+      letter-spacing: 0.02em;
+    }
+
+    .heart-outline {
+      font-size: 3.5rem;
+      color: var(--dusty-rose);
+      animation: heartPulse 2.4s infinite;
+      margin: 20px 0;
+      display: inline-block;
+      text-shadow: 0 0 20px rgba(217, 154, 168, 0.5);
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--muted-gold);
+      letter-spacing: 0.06em;
+    }
+
+    .read-again-btn {
+      margin-top: 24px;
+      background: transparent;
+      border: 1.5px solid var(--deep-burgundy);
+      color: var(--deep-burgundy);
+      padding: 12px 32px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .read-again-btn:hover {
+      background: var(--deep-burgundy);
+      color: var(--white);
+    }
+
+    /* ---------- REVEAL ANIMATIONS (generic) ---------- */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .collage {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .c1 { grid-column: 1 / 4; }
+      .c2 { grid-column: 4 / 7; margin-top: 20px; }
+      .c3 { grid-column: 1 / 4; margin-top: 0; }
+      .c4 { grid-column: 4 / 7; margin-top: 20px; }
+      .c5 { grid-column: 1 / 4; margin-top: 0; }
+      .c6 { grid-column: 4 / 7; margin-top: 20px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .lightbox-prev { left: -20px; }
+      .lightbox-next { right: -20px; }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 50px 0;
+      }
+
+      .collage {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .collage-item {
+        grid-column: auto !important;
+        margin-top: 0 !important;
+        transform: rotate(var(--rot, 0deg)) scale(0.98);
+      }
+
+      .c1, .c2, .c3, .c4, .c5, .c6 {
+        grid-column: auto !important;
+        margin-top: 0 !important;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 28px;
+      }
+
+      .lightbox-prev, .lightbox-next {
+        width: 42px;
+        height: 42px;
+        font-size: 1.4rem;
+      }
+      .lightbox-prev { left: -8px; }
+      .lightbox-next { right: -8px; }
+
+      .letter-paper {
+        padding: 28px 20px;
+        font-size: 1rem;
+      }
+      .letter-body {
+        font-size: 1rem;
+      }
+      .letter-heading {
+        font-size: 1.8rem;
+      }
+      .letter-signature {
+        font-size: 1.5rem;
+      }
+
+      .music-toggle {
+        bottom: 18px;
+        right: 18px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .floating-hearts { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== FLOATING BACKGROUND HEARTS ========== -->
+  <div class="floating-hearts" aria-hidden="true">
+    <i class="fas fa-heart" style="left: 8%; animation-delay: 0s; font-size: 1.2rem;"></i>
+    <i class="far fa-heart" style="left: 22%; animation-delay: 3s; font-size: 2rem;"></i>
+    <i class="fas fa-heart" style="left: 45%; animation-delay: 6s; font-size: 1rem;"></i>
+    <i class="far fa-heart" style="left: 68%; animation-delay: 2s; font-size: 1.6rem;"></i>
+    <i class="fas fa-heart" style="left: 85%; animation-delay: 8s; font-size: 1.4rem;"></i>
+    <i class="far fa-heart" style="left: 35%; animation-delay: 11s; font-size: 1.8rem;"></i>
+    <i class="fas fa-heart" style="left: 75%; animation-delay: 5s; font-size: 1rem;"></i>
+  </div>
+
+  <!-- ========== ENVELOPE OVERLAY (OPENING) ========== -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-intro-text"><i class="fas fa-feather-alt" style="margin-right: 8px;"></i>A little something, just for you...</div>
+    <h1 class="envelope-heading">Hey, Love.</h1>
+    <p class="envelope-sub">I made something special for us.</p>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal"><i class="fas fa-heart"></i></div>
+        <div class="letter-preview">
+          <i class="fas fa-quote-left" style="color: var(--dusty-rose); margin-bottom: 8px; display: block;"></i>
+          <span style="font-family: var(--font-handwritten); font-size: 1.1rem; color: var(--deep-burgundy);">Hello, is this you Roxanne? ...</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="open-btn" id="openLetterBtn"><i class="fas fa-envelope-open-text"></i> Open Your Letter</button>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="main-content" id="mainContent">
+
+    <!-- Music toggle -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle background music" title="Music">
+      <i class="fas fa-music"></i>
+    </button>
+    <!-- Optional audio source: replace src with your own audio file URL if desired -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="darating.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container">
+        <h2 class="hero-title reveal-up">US.</h2>
+        <p class="hero-sub reveal-up">Two months of choosing each other, loving each other, and making memories.</p>
+        <div class="hero-big reveal-up">Happy 2nd Monthsary, Love.</div>
+
+        <div class="collage">
+          <div class="collage-item c1"><img src="https://wxyzofficial.sirv.com/US/1.jpg" alt="Memory 1" loading="lazy"></div>
+          <div class="collage-item c2"><img src="https://wxyzofficial.sirv.com/US/2.jpg" alt="Memory 2" loading="lazy"></div>
+          <div class="collage-item c3"><img src="https://wxyzofficial.sirv.com/US/3.jpg" alt="Memory 3" loading="lazy"></div>
+          <div class="collage-item c4"><img src="https://wxyzofficial.sirv.com/US/4.jpg" alt="Memory 4" loading="lazy"></div>
+          <div class="collage-item c5"><img src="https://wxyzofficial.sirv.com/US/5.jpg" alt="Memory 5" loading="lazy"></div>
+          <div class="collage-item c6"><img src="https://wxyzofficial.sirv.com/US/6.jpg" alt="Memory 6" loading="lazy"></div>
+        </div>
+
+        <p class="hero-caption reveal-up"><i class="fas fa-camera" style="margin-right: 6px;"></i> Every little moment with you means everything.</p>
+        <div class="scroll-indicator"><i class="fas fa-arrow-down"></i></div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section>
+      <div class="container">
+        <h2 class="section-title reveal-up">Little Pieces of Us.</h2>
+        <p class="section-sub reveal-up">Some moments deserve to be kept forever.</p>
+
+        <div class="gallery-grid">
+          <div class="gallery-item g1" data-index="0"><img src="https://wxyzofficial.sirv.com/US/1.jpg" alt="Memory 1" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 01</div></div>
+          <div class="gallery-item g2" data-index="1"><img src="https://wxyzofficial.sirv.com/US/2.jpg" alt="Memory 2" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 02</div></div>
+          <div class="gallery-item g3" data-index="2"><img src="https://wxyzofficial.sirv.com/US/3.jpg" alt="Memory 3" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 03</div></div>
+          <div class="gallery-item g4" data-index="3"><img src="https://wxyzofficial.sirv.com/US/4.jpg" alt="Memory 4" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 04</div></div>
+          <div class="gallery-item g5" data-index="4"><img src="https://wxyzofficial.sirv.com/US/5.jpg" alt="Memory 5" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 05</div></div>
+          <div class="gallery-item g6" data-index="5"><img src="https://wxyzofficial.sirv.com/US/6.jpg" alt="Memory 6" loading="lazy"><div class="gallery-caption"><i class="fas fa-heart" style="font-size: 0.8rem; color: var(--dusty-rose);"></i> 06</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LETTER ========== -->
+    <section id="letterSection">
+      <div class="container">
+        <h2 class="section-title reveal-up">A Letter From Me to You.</h2>
+        <p class="section-sub reveal-up">Words I wish I could tell you while looking into your eyes.</p>
+
+        <div class="letter-paper" id="loveLetter">
+          <div class="letter-heading"><i class="fas fa-feather" style="margin-right: 10px;"></i>My Love,</div>
+          <div class="letter-body">Hi Love, Mahal, Mameh HAHAHA Gusto ko la ikaw ig greet yana bisan simple la hehe
+
+Happy 2nd Motmot, love! Gusto ko la mahibaruan mo nga akon kana ngan imo na ako. Thank you han always pag care ha akon, an pag paura ha akon. Thankyousomuch kay gin pili mo ako bisan during han waray ako. Thankyou kay gin pili mo mag bag o para ha akon ngan sana dire mo na adto utruhon. Ha tanan tanan nga akon kaupod kasabay pagkaon, he ikaw nak pinaka favorite bisan dire kita nag iisturya pag nakaon magkaatubang bisan ha gawas kita nakaon HAHAHAHAHA pero baliwat seryuso, Kun gano ka kahadlok mawara ako haimo, sugad gihapon ako. hadlok halokan ako mawara ka ha akon, sering ko pa ngani diba nga grabe an imo epekto ha akon, dire pa kita mag uyab grabe na nak nafefeel haimo sana sugad gihap an epekto nga naihatag ko haimo love.
+
+Above everything, Always kita pag thankyou kan Lord kay kun dire tungod han iya tama nga desisyon ngan an iya timing, dire kita yana mag asawa hehe Damo pa akon gusto ig yakan love pero hit pagkadi mo nala hehe Thankyousomuch and Iloveyousomuch Love, Mahal na mahal na mahal ko ikaw!</div>
+          <div class="letter-signature">
+            Forever grateful that it's you.
+            <small>With all my love,</small>
+            Steven.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== THINGS I LOVE ABOUT US ========== -->
+    <section>
+      <div class="container">
+        <h2 class="section-title reveal-up">Things I Love About Us</h2>
+        <div class="cards-grid">
+          <div class="love-card"><i class="fas fa-utensils"></i><p>My favorite person to eat with, even when we barely talk.</p></div>
+          <div class="love-card"><i class="fas fa-shield-heart"></i><p>The comfort of knowing I have you.</p></div>
+          <div class="love-card"><i class="fas fa-sun"></i><p>The happiness in the simplest moments.</p></div>
+          <div class="love-card"><i class="fas fa-star"></i><p>The way you make ordinary days special.</p></div>
+          <div class="love-card"><i class="fas fa-hand-holding-heart"></i><p>The feeling of being chosen and choosing you.</p></div>
+          <div class="love-card"><i class="fas fa-puzzle-piece"></i><p>The little things that make our relationship ours.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROMISES ========== -->
+    <section>
+      <div class="container">
+        <h2 class="section-title reveal-up">A Little Promise From Me.</h2>
+        <ul class="promises-list">
+          <li>I promise to keep choosing you.</li>
+          <li>I promise to appreciate even the smallest things you do.</li>
+          <li>I promise to communicate and understand you.</li>
+          <li>I promise to grow with you, not apart from you.</li>
+          <li>I promise to make more beautiful memories with you.</li>
+          <li>I promise to keep God at the center of our relationship.</li>
+        </ul>
+        <div class="promises-end">Two months down, and I still choose you. Every single day.</div>
+      </div>
+    </section>
+
+    <!-- ========== SURPRISE ========== -->
+    <section>
+      <div class="container">
+        <div class="surprise-box" id="surpriseBox">
+          <div class="mini-envelope-icon"><i class="fas fa-envelope-open-text"></i></div>
+          <p class="surprise-instruction">There's one more thing I want you to know...</p>
+          <button class="surprise-btn" id="surpriseBtn"><i class="fas fa-heart" style="margin-right: 8px;"></i>Read My Little Surprise</button>
+          <div class="surprise-message">Out of all the people I could have met, I'm thankful that our paths crossed. I don't know everything that the future holds, but I know that I want to keep experiencing it with you. More dates, more laughter, more random conversations, more meals together, more memories, and more monthsaries.
+
+Ikaw la gihapon, love.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FINAL SECTION ========== -->
+    <section class="final-section">
+      <div class="final-bg"></div>
+      <div class="container final-content">
+        <h2 class="final-title">Happy 2nd Monthsary, Roxanne.</h2>
+        <p class="final-text">Thank you for being my favorite hello, my favorite person, and one of the best things that has ever happened to me.</p>
+        <p class="final-text">Here's to more months, more memories, more laughter, and more reasons to love each other.</p>
+        <div class="heart-outline"><i class="far fa-heart"></i></div>
+        <div class="final-love">I LOVE YOU. ALWAYS.</div>
+        <button class="read-again-btn" id="readAgainBtn"><i class="fas fa-envelope" style="margin-right: 8px;"></i>Read Our Letter Again</button>
+        <div class="footer-note">Made with love, especially for you.</div>
+      </div>
+    </section>
+
+  </div><!-- end main-content -->
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+      <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+      <img id="lightboxImage" src="" alt="Memory">
+      <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- DOM refs ----------
+      const envelopeOverlay = document.getElementById('envelopeOverlay');
+      const envelopeWrapper = document.getElementById('envelopeWrapper');
+      const envelope = document.getElementById('envelope');
+      const openLetterBtn = document.getElementById('openLetterBtn');
+      const mainContent = document.getElementById('mainContent');
+      const musicToggle = document.getElementById('musicToggle');
+      const bgMusic = document.getElementById('bgMusic');
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+
+      // Surprise
+      const surpriseBox = document.getElementById('surpriseBox');
+      const surpriseBtn = document.getElementById('surpriseBtn');
+
+      // Letter
+      const loveLetter = document.getElementById('loveLetter');
+
+      // Gallery items
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const totalImages = 6;
+      let currentImageIndex = 0;
+
+      // ---------- ENVELOPE OPENING ----------
+      let envelopeOpened = false;
+
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        // Animate envelope
+        envelope.classList.add('opened');
+
+        // After animation, show main content
+        setTimeout(() => {
+          envelopeOverlay.classList.add('hidden');
+          mainContent.classList.add('visible');
+
+          // Scroll to top of main content
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          // Trigger initial reveals
+          setTimeout(() => {
+            revealOnScroll();
+          }, 200);
+        }, 1200);
+      }
+
+      openLetterBtn.addEventListener('click', openEnvelope);
+
+      // Also open if envelope itself clicked
+      envelopeWrapper.addEventListener('click', openEnvelope);
+
+      // ---------- MUSIC TOGGLE ----------
+      let isPlaying = false;
+
+      musicToggle.addEventListener('click', function() {
+        // If no audio source configured, toggle visual state only
+        if (bgMusic.src === '' || bgMusic.src === window.location.href) {
+          // No audio source - just visual feedback
+          isPlaying = !isPlaying;
+          musicToggle.classList.toggle('playing', isPlaying);
+          if (isPlaying) {
+            musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+          } else {
+            musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+          }
+          return;
+        }
+
+        if (isPlaying) {
+          bgMusic.pause();
+          musicToggle.classList.remove('playing');
+          musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+        } else {
+          bgMusic.play().catch(e => { /* autoplay may be blocked, ignore */ });
+          musicToggle.classList.add('playing');
+          musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+        }
+        isPlaying = !isPlaying;
+      });
+
+      // ---------- LIGHTBOX ----------
+      const imageUrls = [
+        'https://wxyzofficial.sirv.com/US/1.jpg',
+        'https://wxyzofficial.sirv.com/US/2.jpg',
+        'https://wxyzofficial.sirv.com/US/3.jpg',
+        'https://wxyzofficial.sirv.com/US/4.jpg',
+        'https://wxyzofficial.sirv.com/US/5.jpg',
+        'https://wxyzofficial.sirv.com/US/6.jpg'
+      ];
+
+      function openLightbox(index) {
+        currentImageIndex = index;
+        lightboxImage.src = imageUrls[currentImageIndex];
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      function navigateLightbox(direction) {
+        currentImageIndex = (currentImageIndex + direction + totalImages) % totalImages;
+        lightboxImage.src = imageUrls[currentImageIndex];
+      }
+
+      galleryItems.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          // Use data-index if available, otherwise fallback
+          const index = item.dataset.index !== undefined ? parseInt(item.dataset.index) : idx;
+          openLightbox(index);
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+      lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+      // Close on backdrop click
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Keyboard nav
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      });
+
+      // ---------- SURPRISE ----------
+      surpriseBtn.addEventListener('click', function() {
+        surpriseBox.classList.add('opened');
+      });
+
+      // ---------- READ AGAIN BUTTON ----------
+      document.getElementById('readAgainBtn').addEventListener('click', function() {
+        document.getElementById('letterSection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // ---------- REVEAL ON SCROLL ----------
+      const revealElements = document.querySelectorAll('.reveal-up, .love-card, .promises-list li, .promises-end, .letter-paper');
+
+      function revealOnScroll() {
+        const windowHeight = window.innerHeight;
+        const revealPoint = 120;
+
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < windowHeight - revealPoint) {
+            el.classList.add('visible');
+          }
+        });
+      }
+
+      // Initial check after content visible
+      window.addEventListener('scroll', revealOnScroll);
+      window.addEventListener('resize', revealOnScroll);
+
+      // Run once when main content becomes visible
+      const observer = new MutationObserver(() => {
+        if (mainContent.classList.contains('visible')) {
+          setTimeout(revealOnScroll, 300);
+          observer.disconnect();
+        }
+      });
+      observer.observe(mainContent, { attributes: true, attributeFilter: ['class'] });
+
+      // Also trigger on any scroll after content visible
+      setTimeout(revealOnScroll, 1500);
+
+      // ---------- SCROLL REVEAL FOR PROMISES (with stagger) ----------
+      // handled by generic revealOnScroll
+
+      // ---------- STARTUP ----------
+      // Ensure main content is hidden by default
+      mainContent.classList.remove('visible');
+
+      // Force a scroll check in case content already visible
+      setTimeout(revealOnScroll, 2000);
+
+      // ---------- PREFERS-REDUCED-MOTION ----------
+      // handled by CSS media query
+
+      // ---------- FLOATING HEARTS (add a few more dynamically) ----------
+      // already in HTML
+
+    })();
+  </script>
+</body>
+</html>
